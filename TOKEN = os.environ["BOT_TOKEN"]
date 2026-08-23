@@ -21,7 +21,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ]
 
     await update.message.reply_text(
-        "🤖 Bienvenue sur KAIZEN VPS BOT !\n\nChoisis une option :",
+        "🤖 Bienvenue sur KAIZEN VPS BOT !\n\n"
+        "Choisis une option :",
         reply_markup=InlineKeyboardMarkup(keyboard),
     )
 
@@ -30,20 +31,24 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
 
-    messages = {
-        "vps": "🖥️ VPS\n\nAucun serveur n'est encore connecté.",
-        "create": "➕ Créer un compte\n\nCette fonction sera activée lorsque ton VPS sera connecté.",
-        "accounts": "📋 Mes comptes\n\nTu n'as encore aucun compte.",
-        "status": "📊 État du serveur\n\nAucun VPS n'est actuellement connecté.",
-        "profile": f"👤 Ton identifiant Telegram : {query.from_user.id}",
-    }
+    if query.data == "vps":
+        text = "🖥️ VPS\n\nAucun serveur n'est encore connecté."
+    elif query.data == "create":
+        text = "➕ Créer un compte\n\nCette fonction sera activée lorsque ton VPS sera connecté."
+    elif query.data == "accounts":
+        text = "📋 Mes comptes\n\nTu n'as encore aucun compte."
+    elif query.data == "status":
+        text = "📊 État du serveur\n\nAucun VPS n'est actuellement connecté."
+    elif query.data == "profile":
+        text = f"👤 Ton identifiant Telegram : {query.from_user.id}"
+    else:
+        text = "Option inconnue."
 
-    await query.edit_message_text(
-        messages.get(query.data, "Option inconnue.")
-    )
+    await query.edit_message_text(text)
 
 
 app = Application.builder().token(TOKEN).build()
+
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CallbackQueryHandler(button))
 
