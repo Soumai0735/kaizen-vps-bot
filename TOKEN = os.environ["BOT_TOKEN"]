@@ -1,11 +1,6 @@
 import os
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import (
-    Application,
-    CommandHandler,
-    CallbackQueryHandler,
-    ContextTypes,
-)
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
 TOKEN = os.environ["BOT_TOKEN"]
 
@@ -25,12 +20,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         ],
     ]
 
-    reply_markup = InlineKeyboardMarkup(keyboard)
-
     await update.message.reply_text(
-        "🤖 Bienvenue sur KAIZEN VPS BOT !\n\n"
-        "Choisis une option :",
-        reply_markup=reply_markup,
+        "🤖 Bienvenue sur KAIZEN VPS BOT !\n\nChoisis une option :",
+        reply_markup=InlineKeyboardMarkup(keyboard),
     )
 
 
@@ -52,7 +44,6 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 app = Application.builder().token(TOKEN).build()
-
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CallbackQueryHandler(button))
 
